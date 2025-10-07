@@ -1,0 +1,135 @@
+{
+  "name": "Daily News",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Today's({{ $json['Readable date'] }}) News About Technology related like AI , Software ,IT industries  ",
+        "options": {
+          "systemMessage": "You are a helpful assistant.\nWho gives me the news as output category-wise, and just give me news in detailed way .\nIt must Be minimum of 50 words each Topic of news.\nSend me some photos related to the news if needed.\nRequirements:\nnews 1:\nnews 2:\nso on\n\n\ngive me only news dont give me like this here is your news like that dont give .\njust give me news and it should contain with date ."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -288,
+        48
+      ],
+      "id": "23efd7c2-6ffe-4f61-a8c5-6745ecad8f11",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -512,
+        -80
+      ],
+      "id": "c9c34612-f1fd-4eff-b0e9-0c752899ccbc",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -416,
+        240
+      ],
+      "id": "3965cef2-3f7d-4ed4-98b3-8519dbf17d6f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "znVYbGpuAorsbf1Y",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "8117857310",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        48,
+        -96
+      ],
+      "id": "987a3385-de67-406c-ba1c-1ec8cb559408",
+      "name": "Send a text message",
+      "webhookId": "4032dc84-18f5-44ca-97ae-171d1819ca0a",
+      "credentials": {
+        "telegramApi": {
+          "id": "a9n5705UXzepbjG1",
+          "name": "Telegram account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a71dd0e4-b4a5-4cd5-b15d-69bd730c2c34",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a36a13a1096c134a722e0de420cc05cf2334044976d04b81f198272021a2f72f"
+  },
+  "id": "itt9sR0ASWHxp2Z6",
+  "tags": []
+}
